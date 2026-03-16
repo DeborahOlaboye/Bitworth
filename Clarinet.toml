@@ -1,0 +1,28 @@
+[project]
+name = "scaffold"
+description = "On-Chain Bitcoin Credit Scoring for sBTC Borrowing"
+authors = []
+telemetry = false
+cache_dir = "./.cache"
+
+[contracts.sip009-nft-trait]
+path = "contracts/traits/sip009-nft-trait.clar"
+
+[contracts.scaffold-credit-trait]
+path = "contracts/traits/scaffold-credit-trait.clar"
+
+[contracts.scaffold-nft]
+path = "contracts/scaffold-nft.clar"
+depends_on = ["sip009-nft-trait"]
+
+[contracts.scaffold-scorer]
+path = "contracts/scaffold-scorer.clar"
+depends_on = ["scaffold-nft"]
+
+[contracts.scaffold-zest-adapter]
+path = "contracts/scaffold-zest-adapter.clar"
+depends_on = ["scaffold-nft", "scaffold-credit-trait"]
+
+[repl.analysis]
+passes = ["check_checker"]
+check_checker = { trusted_sender = false, trusted_caller = false, callee_filter = false }
