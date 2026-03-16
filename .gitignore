@@ -1,0 +1,22 @@
+node_modules/
+.clarinet/
+dist/
+.DS_Store
+*.env
+.env.local
+.env.*.local
+
+# Frontend
+frontend/.next/
+frontend/out/
+frontend/node_modules/
+
+# Proof generator
+proof-generator/dist/
+proof-generator/node_modules/
+
+# Coverage
+coverage/
+
+# Build docs
+build.md
